@@ -30,3 +30,13 @@ Nesta seção são descritos os requisitos funcionais e não funcionais que são
 *     A câmera deve ser confiável e resistente às condições climáticas;
 *     O sistema deve ser seguro e proteger as gravações de acesso não autorizado;
 *     A câmera e o sistema de gravação devem consumir uma quantidade mínima de energia.
+
+## Arquitetura
+
+A arquitetura do sistema é composta pelos seguintes subsistemas de hardware: Arduino, Raspberry Pi e Android, que se comunicam entre si para atingir os objetivos do projeto.
+
+O Raspberry Pi atua como o servidor central do sistema. Ele armazena, exclui e carrega as gravações em um cartão SD, envia o vídeo e outras notificações em tempo real para a aplicação Android, inicia/interrompe a gravação e se conecta ao Arduino por meio de um cabo USB para receber sinais do sensor de movimento ou interações com a campainha.
+
+O Arduino é responsável por processar os sinais recebidos do sensor de movimento e do módulo da campainha. Ele ativa o LED sempre que recebe um sinal de um dos dois sensores.
+
+O smartphone executa a aplicação Android, que permite ao utilizador gerenciar as gravações, visualizar ou excluir vídeos e mostrar as imagens capturadas pela câmera em tempo real.
