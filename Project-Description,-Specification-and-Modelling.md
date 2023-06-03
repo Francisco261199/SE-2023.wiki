@@ -52,3 +52,15 @@ The Raspberry Pi acts as the central server of the system. It stores, deletes, a
 The Arduino is responsible for processing the signals received from the motion sensor and the doorbell module. It activates the LED whenever it receives a signal from either of the two sensors.
 
 The smartphone runs the Android application, which allows the user to manage the recordings, view or delete videos, and display the images captured by the camera in real-time.
+
+### Hardware Architecture
+
+![image3](https://github.com/Francisco261199/SE-2023/assets/71708647/42e564c4-7674-4c37-8569-0e51c4477aec)
+
+### Software Architecture
+
+![image1](https://github.com/Francisco261199/SE-2023/assets/71708647/1c0d4349-cd03-4052-b412-0c547f40813c)
+
+### Finite-State Machine
+
+![image8](https://github.com/Francisco261199/SE-2023/assets/71708647/667a4eca-9ab4-4653-9e1a-6fa426862d98)
