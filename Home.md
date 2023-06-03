@@ -1,42 +1,54 @@
-# Câmara na Campainha
-## Introdução
+# Doorbell Camera
+## Introduction
 
-Sistemas embutidos são sistemas baseados em microcontroladores e dedicados especificamente para uma determinada aplicação, ou seja, sistemas que executam apenas uma tarefa por vez e possuem poucos recursos. Estes sistemas são amplamente utilizados nas mais variadas áreas, desde a indústria ao quotidiano das pessoas. Graças ao desenvolvimento tecnológico e redução de custos, é possível desenvolver sistemas cada vez mais complexos e eficientes com menor consumo de energia.
+Embedded systems are microcontroller-based systems dedicated specifically to a particular application. In other words, these systems perform only one task at a time and have limited resources. They are widely used in various fields, from industries to people's everyday lives. Thanks to technological advancements and cost reduction, it is possible to develop increasingly complex and efficient systems with lower power consumption.
 
-O projeto que apresentamos neste relatório tem como objetivo desenvolver um sistema de vigilância, onde temos uma câmera instalada na porta de uma casa ou apartamento. Este sistema consiste numa câmera que é ativada sempre que alguém carrega na campainha ou é detectado algum movimento nas proximidades da porta. As imagens capturadas pela câmera são gravadas em stop-motion, ou seja, com várias fotos em vez de um vídeo, para poupar espaço de armazenamento. O utilizador do sistema tem acesso a todas as imagens através de uma APP de smartphone.
-A solução implementada é realizada com a utilização de subsistemas de hardware: Arduino, RaspberryPi e Android, que se comunicam entre si de modo a atingir os objetivos do projeto.
+The project presented in this report aims to develop a surveillance system where a camera is installed at the door of a house or apartment. This system consists of a camera that is activated whenever someone presses the doorbell or when any movement is detected near the door. The captured images are recorded in stop-motion format, i.e., with multiple photos instead of a video, to save storage space. The system user can access all the images through a smartphone app. The implemented solution utilizes hardware subsystems: Arduino, Raspberry Pi, and Android, which communicate with each other to achieve the project's objectives.
 
-## Requisitos
+## Requirements
 
-Nesta seção são descritos os requisitos funcionais e não funcionais que são propostos para o funcionamento correto e esperado do sistema de vigilância.
+This section describes the functional and non-functional requirements proposed for the correct and expected operation of the surveillance system.
 
-### Requisitos funcionais:
+### Functional requirements:
 
-*     A câmera deve ser ativada automaticamente quando detecta movimento ou quando a campainha é pressionada;
-*     Deve haver uma luz indicadora vermelha para indicar que a câmera está a gravar;
-*     As imagens devem ser gravadas em formato "stop-motion" para economizar espaço de armazenamento;
-*     O utilizador deve ser notificado no smartphone quando a campainha é pressionada;
-*     O utilizador deve ser capaz de solicitar uma transmissão de vídeo ao vivo;
-*     O utilizador deve ser capaz de visualizar e excluir as gravações "stop-motion" armazenadas na câmera;
-*     O sistema deve parar de gravar após 5 minutos de inatividade;
+* The camera must be automatically activated when motion is detected or when the doorbell is pressed.
 
-### Requisitos não funcionais:
+* There should be a red indicator light to indicate that the camera is recording.
 
-*     A detecção de presença na porta deve ser inferior a 3 segundos;
-*     O início da gravação após detecção de movimento ou toque na campainha deve ser inferior a 3 segundos;
-*     O pedido de stream de vídeo do smartphone deve ter um atraso inferior a 10 segundos;
-*     A presença deve ser detectada no mínimo a 50 cm de distância;
-*     O sistema deve ser fácil de usar e instalar para usuários não técnicos;
-*     A câmera deve ser confiável e resistente às condições climáticas;
-*     O sistema deve ser seguro e proteger as gravações de acesso não autorizado;
-*     A câmera e o sistema de gravação devem consumir uma quantidade mínima de energia.
+* The images should be recorded in stop-motion format to save storage space.
 
-## Arquitetura
+* The user should be notified on the smartphone when the doorbell is pressed.
 
-A arquitetura do sistema é composta pelos seguintes subsistemas de hardware: Arduino, Raspberry Pi e Android, que se comunicam entre si para atingir os objetivos do projeto.
+* The user should be able to request a live video stream.
 
-O Raspberry Pi atua como o servidor central do sistema. Ele armazena, exclui e carrega as gravações em um cartão SD, envia o vídeo e outras notificações em tempo real para a aplicação Android, inicia/interrompe a gravação e se conecta ao Arduino por meio de um cabo USB para receber sinais do sensor de movimento ou interações com a campainha.
+* The user should be able to view and delete the stored stop-motion recordings on the camera.
 
-O Arduino é responsável por processar os sinais recebidos do sensor de movimento e do módulo da campainha. Ele ativa o LED sempre que recebe um sinal de um dos dois sensores.
+* The system should stop recording after 5 minutes of inactivity.
 
-O smartphone executa a aplicação Android, que permite ao utilizador gerenciar as gravações, visualizar ou excluir vídeos e mostrar as imagens capturadas pela câmera em tempo real.
+### Non-functional requirements:
+
+* The presence detection at the door should take less than 3 seconds.
+
+* The recording should start within 3 seconds after motion detection or doorbell press.
+
+* The request for video streaming from the smartphone should have a delay of less than 10 seconds.
+
+* Presence should be detected at a minimum distance of 50 cm.
+
+* The system should be user-friendly and easy to install for non-technical users.
+
+* The camera should be reliable and weather-resistant.
+
+* The system should be secure and protect the recordings from unauthorized access.
+
+* The camera and recording system should consume minimal energy.
+
+## Architecture
+
+The system architecture consists of the following hardware subsystems: Arduino, Raspberry Pi, and Android, which communicate with each other to achieve the project's objectives.
+
+The Raspberry Pi acts as the central server of the system. It stores, deletes, and loads the recordings on an SD card, sends real-time video and other notifications to the Android application, initiates/stops recording, and connects to Arduino through a USB cable to receive signals from the motion sensor or interactions with the doorbell.
+
+The Arduino is responsible for processing the signals received from the motion sensor and the doorbell module. It activates the LED whenever it receives a signal from either of the two sensors.
+
+The smartphone runs the Android application, which allows the user to manage the recordings, view or delete videos, and display the images captured by the camera in real-time.
