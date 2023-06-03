@@ -82,3 +82,18 @@ Initially, the command "node app.js" is executed within the server folder, which
 Once the doorbell is pressed or motion is detected by the sensor, Arduino will signal the Raspberry Pi, which will then notify the Android application, initialize the recording if the stream is not being viewed, and finally notify Arduino to turn on the LED. This recording will last at least 5 minutes if the sensor does not detect motion again. Otherwise, the recording timer will be reset whenever the sensor is active. If a recording is already in progress and an Android client wants to start the stream, the recording will be stopped so that the stream can be initialized. To make this possible, both the stream module and the recording module will hold a reference to the initStreamHandlerObj and initRecHandlerObj objects provided during server initialization. In addition, two handling modules (handler_rec, handler_stream) are used to manage the execution logic of the stream and recordings, updating their "state" in real-time so that the server can prioritize the execution of the live stream.
 
 We decided to prioritize streaming over recording due to hardware limitations. This decision was made considering the limited processing and storage capacity of the Raspberry Pi. Thus, to optimize the system's performance and ensure smoother operation, our group decided to prioritize streaming. Real-time streaming allows users to view and access information live, without the need for extensive local storage. This reduces the load on the Raspberry Pi's hardware and ensures a faster and more fluid system response.
+
+## Changes to the initial planning/specification
+
+### Software Architecture
+
+Certain parts of the Software diagram had to be modified during the project development:
+* The communication between Arduino and Raspberry Pi became bi-directional.
+* The Raspberry Pi became responsible for controlling the motion sensor activity.
+* The camera stream output is now directly transmitted to the application.
+* Additional HTTP requests were added that were not mentioned in the original design.
+* Functionalities related to Firebase were added.
+
+### State Diagrams
+
+The operations processing system diagram had to be modified to support prioritizing the stream over recordings. A transition from the "Idle" state to the "Streaming" state was added so that the stream can be initialized without starting a recording, and vice versa.
