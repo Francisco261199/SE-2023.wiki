@@ -1,5 +1,3 @@
-# Implementation
-
 ## Android
 
 ### LoginActivity
