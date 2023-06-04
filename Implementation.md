@@ -83,7 +83,7 @@ Once the doorbell is pressed or motion is detected by the sensor, Arduino will s
 
 We decided to prioritize streaming over recording due to hardware limitations. This decision was made considering the limited processing and storage capacity of the Raspberry Pi. Thus, to optimize the system's performance and ensure smoother operation, our group decided to prioritize streaming. Real-time streaming allows users to view and access information live, without the need for extensive local storage. This reduces the load on the Raspberry Pi's hardware and ensures a faster and more fluid system response.
 
-# Android
+# Arduino
 
 To be able to edit and upload code to the Arduino, a platform (Platform.io) was chosen, which allows using the functions of Arduino libraries that have become standard in the development of microcontroller-based systems. This platform was used in conjunction with an IDE, which in our case is Visual Studio Code. This facilitated the development, allowing us to take advantage of all the benefits that an IDE provides.
 Initially, the entire system was set up on an online platform, Tinkercad, to mitigate any electronic errors that could be caused by us. Subsequently, the system was physically assembled as shown in the image below.
