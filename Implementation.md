@@ -123,3 +123,7 @@ Certain parts of the Software diagram had to be modified during the project deve
 ## State Diagrams
 
 The operations processing system diagram had to be modified to support prioritizing the stream over recordings. A transition from the "Idle" state to the "Streaming" state was added so that the stream can be initialized without starting a recording, and vice versa.
+
+# Resulting System
+
+![20230530_113446](https://github.com/Francisco261199/SE-2023/assets/71708647/ff6e53a9-899d-402a-9e37-a2f012654e26)
