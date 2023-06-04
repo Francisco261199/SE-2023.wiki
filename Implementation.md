@@ -1,10 +1,10 @@
-## Android
+# Android
 
-### LoginActivity
+## LoginActivity
 
 The first activity presented to the user is LoginActivity, which is used for user authentication and registration. Additionally, it allows setting the IP address and port of the Raspberry Pi server to which it will connect. This activity provides the necessary UI elements to perform the aforementioned functions. After logging in, the user is redirected to MainActivity.
 
-### MainActivity
+## MainActivity
 
 MainActivity is the central activity of the application and consists of several components:
 * Recording List: This component includes a list that shows all the recordings available on the server. Each entry in the list represents a recording and consists of the following elements:
@@ -13,11 +13,11 @@ MainActivity is the central activity of the application and consists of several 
 * Logout Button: Users can log out of MainActivity by clicking this button, which redirects them back to LoginActivity.
 * Streaming Button: This button allows requesting camera streaming from the server. If successful, the stream is played back by the VideoPlayerActivity.
 
-### VideoPlayerActivity
+## VideoPlayerActivity
 
 Finally, VideoPlayerActivity is responsible for playing videos or streams captured by the camera. This activity incorporates the VLC video player, available through the official VLC library: "LibVLC". A URL is used as the player's source, which can be a video URL or a stream URL.
 
-### Communication
+## Communication
 
 Communication between the Android application and the server is done using the HTTP protocol and consists of the following requests (Raspberry Pi REST API):
 * "/user/login": Sent when the user clicks the login button. The request body contains authentication data, such as the username and password. An authentication token is received in response.
@@ -29,7 +29,7 @@ Communication between the Android application and the server is done using the H
 * "/stream/stop": Request sent whenever the user stops viewing the stream.
 * "/notifications/registerDevice": Request that sends the device's "firebase" token to the server after specifying the server data or after a new token is assigned.
 
-## Raspberry Pi
+# Raspberry Pi
 
 The Raspberry Pi plays a key role in our project as it acts as the brain of the system, providing processing power and connectivity to other parts of the project. The RPI can run a full operating system and offers a wide range of input and output ports, such as GPIO (General Purpose Input/Output), USB, Ethernet, making it suitable for controlling external devices, processing data, and running applications in general.
 
@@ -39,7 +39,7 @@ We also use Node.js to develop a REST API that acts as an intermediary between t
 
 MongoDB is a NoSQL database that offers flexibility and scalability, making it suitable for storing unstructured or semi-structured data, and it is a popular choice for web and IoT applications. We used MongoDB as the database to store and manage the data collected by the system. The use of MongoDB allows for easy integration with Raspberry Pi, providing an efficient and cost-effective storage solution.
 
-### Server Architecture
+## Server Architecture
 
 The code implemented in Node.js aimed to provide a simple way to make all the information available and manage it, as well as enable communication between different components. This server is structured into 3 distinct components:
 
@@ -75,7 +75,7 @@ Another important component of the server is the use of Python scripts, which no
 
 Finally, to notify the user of events such as a pressed doorbell or motion detection, Firebase is used. For this, the Android application only needs to register with the Node.js server, which will later send information to the cloud where Firebase is implemented. From that point on, Firebase will be responsible for communicating with the Android application whenever a notification is sent. Thus, all notification management is handled by the Firebase server.
 
-### Server Execution Flow
+## Server Execution Flow
 
 Initially, the command "node app.js" is executed within the server folder, which will initialize all the previously mentioned objects. Next, an Android client can log in and obtain its access token. After logging in, the Android application sends two requests to register with Firebase so that it can be notified of events and then retrieve all available recordings from storage. It is important to note that at this point, the server has already established communication with Arduino and is continuously "listening" for events in order to initialize the recording. Therefore, the central server will continuously wait to receive requests from the Android client to view recordings or the live stream, as well as receive information from Arduino to notify the Android client and start/stop the recording.
 
@@ -83,9 +83,35 @@ Once the doorbell is pressed or motion is detected by the sensor, Arduino will s
 
 We decided to prioritize streaming over recording due to hardware limitations. This decision was made considering the limited processing and storage capacity of the Raspberry Pi. Thus, to optimize the system's performance and ensure smoother operation, our group decided to prioritize streaming. Real-time streaming allows users to view and access information live, without the need for extensive local storage. This reduces the load on the Raspberry Pi's hardware and ensures a faster and more fluid system response.
 
-## Changes to the initial planning/specification
+# Android
 
-### Software Architecture
+To be able to edit and upload code to the Arduino, a platform (Platform.io) was chosen, which allows using the functions of Arduino libraries that have become standard in the development of microcontroller-based systems. This platform was used in conjunction with an IDE, which in our case is Visual Studio Code. This facilitated the development, allowing us to take advantage of all the benefits that an IDE provides.
+Initially, the entire system was set up on an online platform, Tinkercad, to mitigate any electronic errors that could be caused by us. Subsequently, the system was physically assembled as shown in the image below.
+Next, it was necessary to write the code for all our hardware to work accordingly, which consists of four main parts.
+
+![image9](https://github.com/Francisco261199/SE-2023/assets/71708647/a91b5065-d11d-4b75-8f06-71774ef819ea)
+
+## Variable declaration
+
+This is where we define the pins, in this case, they are all digital, to be used. It is also where the necessary constants to be used with the rest of the code are located.
+
+## Helper functions
+
+In our context, it includes 3 functions. The requestEvent and receiveEvent functions are used for bidirectional communication with the RPI, and the playMelody function is where the loop that plays our doorbell ringtone is located (the musical notes are defined in the song.h file).
+
+### Inter-Integrated Circuit (I2C) Protocol
+
+It is a synchronous serial communication protocol that is widely used in the world of electronics and was used in this system for bidirectional communication between the RPI and Arduino. Only 2 pins are needed (plus 1 for ground) for the protocol to work. One wire for data (SDA) is used for information transmission, and one for the clock (SCL) to synchronize the transfer of this data. In the I2C protocol, each device requires a unique address, and in this case, 0x42 was used so that the RPI can distinguish all connections, in case there is more than one, as the connection on the Raspberry side is the same.
+We preferred to use this communication mode because it has some advantages over USB communication. Although not so important to us, I2C supports multiple devices. This protocol has low power consumption and offers simplicity in communication, mainly in terms of ease of use.
+
+## Setup and loop functions
+
+These are the basic functions for an Arduino code to work. In the setup function, we initialize the button, buzzer, and distance sensor pins. It is also where the communication with the RPI is initialized, and initially, the necessary sensors are turned off to prevent errors in the system.
+Inside the loop function is where all the functional code of the system is located. The functionalities that can be found here are as follows: while the button is pressed, the buzzer plays the music from the playMelody function (it would also be possible to play a tone with a certain frequency), the distance sensor measures the distance in centimeters, and if it is less than 50 during a half-second delay, it notifies the RPI that there is movement in front of the doorbell.
+
+# Changes to the initial planning/specification
+
+## Software Architecture
 
 Certain parts of the Software diagram had to be modified during the project development:
 * The communication between Arduino and Raspberry Pi became bi-directional.
@@ -94,6 +120,6 @@ Certain parts of the Software diagram had to be modified during the project deve
 * Additional HTTP requests were added that were not mentioned in the original design.
 * Functionalities related to Firebase were added.
 
-### State Diagrams
+## State Diagrams
 
 The operations processing system diagram had to be modified to support prioritizing the stream over recordings. A transition from the "Idle" state to the "Streaming" state was added so that the stream can be initialized without starting a recording, and vice versa.
